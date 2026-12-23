@@ -1,3 +1,4 @@
+
 from flask import Flask, request, jsonify
 import joblib
 import pandas as pd
@@ -24,16 +25,15 @@ def predict():
         "skillMatch": [data["skillMatch"]]
     })
 
-        prediction = int(model.predict(employee)[0])
-        suitable_index = list(model.classes_).index(1)
-        probability = model.predict_proba(employee)[0][suitable_index]
+    prediction = int(model.predict(employee)[0])
+    suitable_index = list(model.classes_).index(1)
+    probability = model.predict_proba(employee)[0][suitable_index]
 
-        return jsonify({
-            "prediction": prediction,
-            "suitable": prediction == 1,
-            "probability": round(float(probability) * 100, 2)
-        })
-})
+    return jsonify({
+        "prediction": prediction,
+        "suitable": prediction == 1,
+        "probability": round(float(probability) * 100, 2)
+    })
 
 
 if __name__ == "__main__":
